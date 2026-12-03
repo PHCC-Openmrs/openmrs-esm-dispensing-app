@@ -9,6 +9,7 @@ export const OPENMRS_FHIR_EXT_MEDICINE = OPENMRS_FHIR_EXT_PREFIX + '/medicine';
 export const OPENMRS_FHIR_EXT_DISPENSE_RECORDED = OPENMRS_FHIR_EXT_PREFIX + '/medicationdispense/recorded';
 export const OPENMRS_FHIR_EXT_REQUEST_FULFILLER_STATUS = OPENMRS_FHIR_EXT_PREFIX + '/medicationrequest/fulfillerstatus';
 
+export const PRIVILEGE_VIEW_DISPENSING = 'App: dispensing.dashboard';
 export const PRIVILEGE_CREATE_DISPENSE = 'Task: dispensing.create.dispense';
 export const PRIVILEGE_CREATE_DISPENSE_MODIFY_DETAILS = 'Task: dispensing.create.dispense.allowSubstitutions';
 export const PRIVILEGE_EDIT_DISPENSE = 'Task: dispensing.edit.dispense';
