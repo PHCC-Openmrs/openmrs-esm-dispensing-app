@@ -35,7 +35,7 @@ describe('Medication Request Resource Test', () => {
     expect(useSWR).toHaveBeenCalledWith(
       [
         'prescriptions-name-search',
-        `/ws/fhir2/R4/Encounter?_query=encountersWithMedicationRequests&_getpagesoffset=0&_count=100&date=ge${dayjs()
+        `/ws/rest/v1/stockmanagement/dispensingboard?_getpagesoffset=0&_count=100&date=ge${dayjs()
           .startOf('day')
           .subtract(10, 'day')
           .toISOString()}&status=ACTIVE&patientSearchTerm=bob`,
@@ -54,7 +54,7 @@ describe('Medication Request Resource Test', () => {
     expect(useSWR).toHaveBeenCalledWith(
       [
         'prescriptions-name-search',
-        `/ws/fhir2/R4/Encounter?_query=encountersWithMedicationRequests&_getpagesoffset=0&_count=100&status=&patientSearchTerm=bob`,
+        `/ws/rest/v1/stockmanagement/dispensingboard?_getpagesoffset=0&_count=100&status=&patientSearchTerm=bob`,
       ],
       expect.any(Function),
       { refreshInterval: 10000 },
@@ -66,7 +66,7 @@ describe('Medication Request Resource Test', () => {
     useSWR.mockImplementation(swrReturning({ data: 'mockedReturnData' }));
     usePrescriptionsTable(true, '', '', 5, 5, '', null, 10, 10000, allButtonsEnabled);
     expect(useSWR).toHaveBeenCalledWith(
-      `/ws/fhir2/R4/Encounter?_query=encountersWithMedicationRequests&_getpagesoffset=5&_count=5&status=`,
+      `/ws/rest/v1/stockmanagement/dispensingboard?_getpagesoffset=5&_count=5&status=`,
       openmrsFetch,
       { refreshInterval: 10000 },
     );
@@ -187,7 +187,7 @@ describe('Medication Request Resource Test', () => {
     expect(useSWR).toHaveBeenCalledWith(
       [
         'prescriptions-name-search',
-        `/ws/fhir2/R4/Encounter?_query=encountersWithMedicationRequests&_getpagesoffset=0&_count=100&status=&patientSearchTerm=bob&location=123,456`,
+        `/ws/rest/v1/stockmanagement/dispensingboard?_getpagesoffset=0&_count=100&status=&patientSearchTerm=bob&location=123,456`,
       ],
       expect.any(Function),
       { refreshInterval: 10000 },
