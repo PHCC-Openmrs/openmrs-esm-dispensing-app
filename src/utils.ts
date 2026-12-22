@@ -14,7 +14,7 @@ import {
   MedicationRequestStatus,
   type Quantity,
 } from './types';
-import { createGlobalStore, fhirBaseUrl, parseDate, useStore } from '@openmrs/esm-framework';
+import { createGlobalStore, fhirBaseUrl, parseDate, restBaseUrl, useStore } from '@openmrs/esm-framework';
 import {
   OPENMRS_FHIR_EXT_DISPENSE_RECORDED,
   OPENMRS_FHIR_EXT_MEDICINE,
@@ -447,15 +447,17 @@ export function getPrescriptionTableEndpoint(
     customPrescriptionsTableEndpoint
       ? customPrescriptionsTableEndpoint
       : status === 'ACTIVE'
-        ? '${fhirBaseUrl}/${PRESCRIPTIONS_TABLE_ENDPOINT}&_getpagesoffset=${pageOffset}&_count=${pageSize}&date=ge${date}&status=${status}' +
+        ? '${restBaseUrl}/${PRESCRIPTIONS_TABLE_ENDPOINT}?_getpagesoffset=${pageOffset}&_count=${pageSize}&date=ge${date}&status=${status}' +
           (patientSearchTerm ? '&patientSearchTerm=${patientSearchTerm}' : '') +
           (location ? '&location=${location}' : '')
-        : '${fhirBaseUrl}/${PRESCRIPTIONS_TABLE_ENDPOINT}&_getpagesoffset=${pageOffset}&_count=${pageSize}&status=${status}' +
+        : '${restBaseUrl}/${PRESCRIPTIONS_TABLE_ENDPOINT}?_getpagesoffset=${pageOffset}&_count=${pageSize}&status=${status}' +
           (patientSearchTerm ? '&patientSearchTerm=${patientSearchTerm}' : '') +
           (location ? '&location=${location}' : ''),
   );
   return compiledUrl({
+    // a configured customPrescriptionsTableEndpoint may still be a fhir2 URL template
     fhirBaseUrl,
+    restBaseUrl,
     PRESCRIPTIONS_TABLE_ENDPOINT,
     status,
     pageOffset,
@@ -543,7 +545,7 @@ export async function revalidate(mutate: ScopedMutator, encounterUuid: string) {
   await mutate(
     (key) =>
       typeof key === 'string' &&
-      (key.startsWith(`${fhirBaseUrl}/${PRESCRIPTIONS_TABLE_ENDPOINT}`) ||
+      (key.startsWith(`${restBaseUrl}/${PRESCRIPTIONS_TABLE_ENDPOINT}`) ||
         key.startsWith(`${fhirBaseUrl}/${PRESCRIPTION_DETAILS_ENDPOINT}?encounter=${encounterUuid}`)),
   );
   dispensingStore.setState((state) => ({

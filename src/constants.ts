@@ -18,7 +18,9 @@ export const PRIVILEGE_DELETE_DISPENSE_THIS_PROVIDER_ONLY = 'Task: dispensing.de
 // defined by the stock management module: lets an administrator undo a closed, cancelled or completed prescription
 export const PRIVILEGE_UNDO = 'Task: stockmanagement.undo';
 
-export const PRESCRIPTIONS_TABLE_ENDPOINT = 'Encounter?_query=encountersWithMedicationRequests';
+// the prescriptions table page in one request and one SQL query (stock management module); it takes fhir2's
+// encountersWithMedicationRequests parameters and answers with the same bundle, cut down to what the table reads
+export const PRESCRIPTIONS_TABLE_ENDPOINT = 'stockmanagement/dispensingboard';
 
 export const PRESCRIPTION_DETAILS_ENDPOINT = 'MedicationRequest';
 
